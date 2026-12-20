@@ -1,9 +1,10 @@
 import React from 'react'
+import Navbar from './components/layouts/Navbar'
 
 const App = () => {
   return (
     <div>
-      Hello Notes
+    <Navbar/>
     </div>
   )
 }
