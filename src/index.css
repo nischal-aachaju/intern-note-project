@@ -4,6 +4,8 @@
   --color-primary: #FBBC04;
   --color-secondary: #202124;
   --color-tertiary:#28D7FF;
-  --color-neutral:#F1F3F4
+  --color-neutral:#F1F3F4;
+  /* --color-neutral:#feefc3; */
+
   --color-surface: #ffffff;
 }
