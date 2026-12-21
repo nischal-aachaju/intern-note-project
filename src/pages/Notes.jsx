@@ -17,7 +17,6 @@ const Notes = () => {
 
   useEffect(() => {
     localStorage.setItem('notes', JSON.stringify(notes))
-    console.log(notes);
     
   }, [notes])
 
@@ -35,11 +34,10 @@ const Notes = () => {
     )
   }
   const deleteNote = (id) => {
-    console.log(id);
-    
-    setNotes((prev) => {
+   
+    setNotes((prev) => 
       prev.filter((n) => n.id !== id)
-    })
+    )
   }
   const handleSave = (data) => {
     if (editingNote) {
@@ -76,7 +74,6 @@ const Notes = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
           {
           // console.log("error:",notes)
-          
           notes.map((note) => (
             <NoteCard key={note.id} note={note} onEdit={startEdit} onDelete={deleteNote} />
           ))
