@@ -2,7 +2,7 @@ import React from 'react'
 import logo from '../../assets/logo.svg'
 import menu from '../../assets/menu.png'
 import search from '../../assets/search.png'
-const Navbar = () => {
+const Navbar = ({ onMenuClick }) => {
   return (
 
     <nav className="h-16 z-100 relative bg-white border-b-2 border-gray-800/20 shadow-sm flex items-center justify-between gap-3 px-3 sm:px-6">
@@ -10,6 +10,12 @@ const Navbar = () => {
         <img
           src={menu}
           alt="Menu"
+          role="button"
+          tabIndex={0}
+          onClick={onMenuClick}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' || event.key === ' ') onMenuClick()
+          }}
           className="h-6 w-6 cursor-pointer"
         />
         <div className="flex items-center gap-1">

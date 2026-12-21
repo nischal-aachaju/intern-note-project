@@ -11,9 +11,9 @@ const App = () => {
     const [collapsed, setCollapsed] = useState(() => window.innerWidth < 768)
   return (
     <div>
-      <Navbar/>
+      <Navbar onMenuClick={() => setCollapsed((current) => !current)} />
     <div className='flex'>
-      <Sidebar/>
+      <Sidebar collapsed={collapsed} />
       
         <Routes>
           <Route path='/' element={<Navigate to='/notes' replace />} />
