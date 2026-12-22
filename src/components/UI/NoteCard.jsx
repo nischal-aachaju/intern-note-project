@@ -66,11 +66,11 @@ function NoteCard({ note, onEdit, onDelete }) {
         )}
       </div>
 
-      <h3 className="px-6 text-center text-base font-medium text-gray-900 break-words">
+      <h3 className="px-6 text-center text-base font-medium text-gray-900 wrap-break-word">
         {note.title}
       </h3>
 
-      <p className="mt-2 text-sm text-gray-700 whitespace-pre-wrap break-words">
+      <p className="mt-2 text-sm text-gray-700 whitespace-pre-wrap wrap-break-word">
         {note.body}
       </p>
     </div>
