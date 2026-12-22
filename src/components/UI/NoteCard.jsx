@@ -16,15 +16,21 @@
 
 import { useState } from 'react'
 import { MoreVertical, Pencil, Trash2 } from 'lucide-react'
+import notification from '../../assets/notification.png'
 
 function NoteCard({ note, onEdit, onDelete }) {
   const [open, setOpen] = useState(false)
 
   return (
     <div className="relative w-full min-h-40 p-4 bg-amber-100 rounded-lg border border-amber-200 shadow-md">
+      {note.isRemindMe &&
+        <span className='absolute top-3'>
+          <img className="h-5 w-5" src={notification} alt="" />
+        </span>}
 
-      {/* three-dot menu, top right */}
+
       <div className="absolute top-2 right-2">
+
         <button
           type="button"
           onClick={() => setOpen(!open)}
@@ -34,9 +40,10 @@ function NoteCard({ note, onEdit, onDelete }) {
           <MoreVertical size={18} />
         </button>
 
+
         {open && (
           <>
-            {/* click anywhere outside to close */}
+
             <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
 
             <div className="absolute right-0 mt-1 w-28 bg-white border border-gray-200 rounded-md shadow-lg z-20 overflow-hidden">

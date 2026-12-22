@@ -6,7 +6,7 @@
 
   const Sidebar = ({ collapsed }) => {
     const sidebarBtn = [{ "img": bulb, "text": "Notes" },
-    { "img": notification, "text": "Reminders" },
+    { "img": notification, "text": "RemindeMe" },
     { "img": bin, "text": "Bin" }
     ]
     return (

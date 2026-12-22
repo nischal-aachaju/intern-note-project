@@ -4,23 +4,25 @@ import Button from './Button'
 function CreateNote({ onClose,onSave }) {
     const [title, setTitle] = useState('')
     const [body, setBody] = useState('')
+    const [isRemindMe, setIsRemindMe] = useState(false)
     const handleClose = () => {
         setTitle('')
-        setBody('')
+        setBody('');
+        setIsRemindMe(false);
         onClose()
     }
     const handleSave = (e) => {
         e.preventDefault();
         if (!title.trim() && !body.trim()) return 
-            onSave({title,body})
-            setTitle('')
-            setBody('')
+            onSave({title,body,isRemindMe})
+            setTitle('');
+            setBody('');
+            setIsRemindMe(false);
     }
 
     return (
         <div className="w-full max-w-xl mx-auto mt-6 px-3">
             <div className="bg-white rounded-lg border border-gray-300 shadow-[0_1px_2px_rgba(60,64,67,0.3),0_2px_6px_2px_rgba(60,64,67,0.15)]">
-
                 <form onSubmit={(e) => { handleSave(e) }}>
                     <input
                         type="text"
@@ -41,8 +43,8 @@ function CreateNote({ onClose,onSave }) {
 
                     <div className="flex items-center justify-between px-2 pb-2">
 
-                        <Button type="button" variant="ghost" size="icon" title="Remind me">
-                            <img className="h-5 w-5" src={notification} alt="" />
+                        <Button type="button" className={`${isRemindMe?  "bg-gray-300 ":"" } hover:bg-gray-300 `} variant="ghost" size="icon" title="Remind me">
+                            <img onClick={(e)=>setIsRemindMe(!isRemindMe)} className="h-5 w-5" src={notification} alt="" />
                         </Button>
 
                         <div>

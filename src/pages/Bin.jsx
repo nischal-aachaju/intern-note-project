@@ -31,6 +31,10 @@ const Bin = () => {
     localStorage.setItem('notes', JSON.stringify([...currentNotes, ...restored]))
     setBinNotes([])
   }
+  const deleteAll=()=>{
+    if(binNotes.length===0) return;
+    setBinNotes([])
+  }
 
   const permanentlyDelete = (id) => {
     setBinNotes((current) => current.filter((note) => note.id !== id))
@@ -40,7 +44,11 @@ const Bin = () => {
     <main className="w-full min-h-screen bg-neutral p-3 sm:p-4 md:p-6">
       <div className='flex w-full justify-between'>
         <h1 className="mb-4 text-xl font-semibold text-gray-800">Bin</h1>
-        <Button onClick={() => { restoreAll() }}>Restore All</Button>
+        <div className='flex flex-row gap-2'>
+          <Button onClick={() => { restoreAll() }}>Restore All</Button>
+          <Button variant='outline' className='bg-red-400 hover:bg-red-600' onClick={() => { deleteAll() }}>Delete All</Button>
+        </div>
+
       </div>
       {binNotes.length === 0 ? (
         <p className="text-gray-500">No notes in the bin.</p>
