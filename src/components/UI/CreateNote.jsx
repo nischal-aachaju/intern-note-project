@@ -1,10 +1,16 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import notification from '../../assets/notification.png'
 import Button from './Button'
-function CreateNote({ onClose,onSave }) {
-    const [title, setTitle] = useState('')
-    const [body, setBody] = useState('')
-    const [isRemindMe, setIsRemindMe] = useState(false)
+function CreateNote({ note, onClose, onSave }) {
+    const [title, setTitle] = useState(note?.title ?? '')
+    const [body, setBody] = useState(note?.body ?? '')
+    const [isRemindMe, setIsRemindMe] = useState(note?.isRemindMe ?? false)
+
+    useEffect(() => {
+        setTitle(note?.title ?? '')
+        setBody(note?.body ?? '')
+        setIsRemindMe(note?.isRemindMe ?? false)
+    }, [note])
     const handleClose = () => {
         setTitle('')
         setBody('');
@@ -13,12 +19,12 @@ function CreateNote({ onClose,onSave }) {
     }
     const handleSave = (e) => {
         e.preventDefault();
-        if (!title.trim() && !body.trim()) return 
-            onSave({title,body,isRemindMe})
-            setTitle('');
-            setBody('');
-            setIsRemindMe(false);
-            onClose()
+        if (!title.trim() && !body.trim()) return
+        onSave({ title, body, isRemindMe })
+        setTitle('')
+        setBody('')
+        setIsRemindMe(false)
+        onClose()
     }
 
     return (
@@ -44,8 +50,8 @@ function CreateNote({ onClose,onSave }) {
 
                     <div className="flex items-center justify-between px-2 pb-2">
 
-                        <Button type="button" className={`${isRemindMe?  "bg-gray-300 ":"" } hover:bg-gray-300 `} variant="ghost" size="icon" title="Remind me">
-                            <img onClick={(e)=>setIsRemindMe(!isRemindMe)} className="h-5 w-5" src={notification} alt="" />
+                        <Button type="button" onClick={() => setIsRemindMe((current) => !current)} className={`${isRemindMe ? "bg-gray-300 " : ""} hover:bg-gray-300 `} variant="ghost" size="icon" title="Remind me">
+                            <img className="h-5 w-5" src={notification} alt="" />
                         </Button>
 
                         <div>
