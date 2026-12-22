@@ -18,6 +18,7 @@ function CreateNote({ onClose,onSave }) {
             setTitle('');
             setBody('');
             setIsRemindMe(false);
+            onClose()
     }
 
     return (
