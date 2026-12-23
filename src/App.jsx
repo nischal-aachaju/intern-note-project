@@ -5,6 +5,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import Notes from './pages/Notes'
 import Bin from './pages/Bin'
 import RemindMe from './pages/RemindMe'
+import NotFound from './pages/NotFound'
 
 const App = () => {
   
@@ -16,10 +17,11 @@ const App = () => {
       <Sidebar collapsed={collapsed} />
       
         <Routes>
-          <Route path='/' element={<Navigate to='/notes' replace />} />
-          <Route path='/notes' element={<Notes />} />
+          <Route path='/notes' element={<Navigate to='/' replace />} />
+          <Route path='/' element={<Notes />} />
           <Route path='/remindeme' element={<RemindMe />} />
           <Route path='/bin' element={<Bin />} />
+           <Route path="*" element={<NotFound />} />
         </Routes>
       
     </div>
